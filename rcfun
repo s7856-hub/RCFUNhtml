@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RC Fun | Owner: Aminath Shamma</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: #020617;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 {
+      color: #7dd3fc;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #7dd3fc;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517148815978-75f6acaaf32c?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: #38bdf8;
+      color: black;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .section {
+      padding: 60px 40px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .customise {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 16px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .customise label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 8px;
+    }
+
+    .customise input,
+    .customise select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #0f172a;
+      border-radius: 10px;
+      display: none;
+    }
+
+    footer {
+      background: #020617;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RC Fun</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#custom">Customise</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Remote Control Adventures Start Here</h2>
+    <p>Discover powerful RC cars, boats and planes built for speed and excitement.</p>
+    <a class="btn" href="#products">Shop Now</a>
+  </section>
+
+  <section class="section" id="products">
+    <h2 style="text-align:center; margin-bottom:40px;">Our Products</h2>
+
+    <div class="products">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" alt="RC Car">
+        <div class="card-content">
+          <h3>RC Racing Car</h3>
+          <p>High speed racing car with durable tyres and remote control.</p>
+          <p><strong>$120</strong></p>
+          <button class="btn" onclick="addToCart('RC Racing Car')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="RC Boat">
+        <div class="card-content">
+          <h3>RC Speed Boat</h3>
+          <p>Fast and waterproof boat designed for exciting water races.</p>
+          <p><strong>$150</strong></p>
+          <button class="btn" onclick="addToCart('RC Speed Boat')">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=800&q=80" alt="RC Plane">
+        <div class="card-content">
+          <h3>RC Jet Plane</h3>
+          <p>Lightweight and powerful plane with long flying range.</p>
+          <p><strong>$180</strong></p>
+          <button class="btn" onclick="addToCart('RC Jet Plane')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="custom">
+    <h2 style="text-align:center; margin-bottom:30px;">Customise Your RC Vehicle</h2>
+
+    <div class="customise">
+      <label>Choose Vehicle Type</label>
+      <select id="vehicle">
+        <option>Car</option>
+        <option>Boat</option>
+        <option>Plane</option>
+      </select>
+
+      <label>Choose Colour</label>
+      <input type="text" id="colour" placeholder="Example: Red">
+
+      <label>Choose Speed</label>
+      <select id="speed">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+
+      <label>Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <button class="btn" style="margin-top:20px; width:100%;" onclick="customiseVehicle()">Create My RC Vehicle</button>
+
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 style="text-align:center; margin-bottom:20px;">Contact RC Fun</h2>
+    <p style="text-align:center;">Email: info@rcfun.com</p>
+    <p style="text-align:center;">Phone: +960 123 4567</p>
+    <p style="text-align:center; margin-top:20px; color:#7dd3fc;">Website Owner: Aminath Shamma</p>
+  </section>
+
+  <footer>
+    © 2026 RC Fun | Designed and Owned by Aminath Shamma
+  </footer>
+
+  <script>
+    function addToCart(product) {
+      alert(product + ' has been added to your cart!');
+    }
+
+    function customiseVehicle() {
+      const vehicle = document.getElementById('vehicle').value;
+      const colour = document.getElementById('colour').value;
+      const speed = document.getElementById('speed').value;
+      const name = document.getElementById('name').value;
+
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = `Thank you ${name}! Your customised ${colour} ${vehicle} with ${speed} speed has been created.`;
+    }
+  </script>
+
+</body>
+</html>
